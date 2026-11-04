@@ -22,7 +22,7 @@ export interface SearchResponse {
   totalResults?: number;
 }
 
-export interface TransmissionResponse {
+export interface TorrentClientResponse {
   success: boolean;
   message: string;
   error?: string;

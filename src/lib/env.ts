@@ -15,7 +15,9 @@ export const getOptionalEnvVariable = (key: string): string | undefined => {
 export const getServerEnvVariables = () => {
   return {
     MAM_TOKEN: getMamToken(),
-    TRANSMISSION_URL: getEnvVariable("TRANSMISSION_URL"),
+    QBITTORRENT_URL: getEnvVariable("QBITTORRENT_URL"),
+    QBITTORRENT_USERNAME: getEnvVariable("QBITTORRENT_USERNAME"),
+    QBITTORRENT_PASSWORD: getEnvVariable("QBITTORRENT_PASSWORD"),
     AUDIOBOOK_DESTINATION_PATH: getEnvVariable("AUDIOBOOK_DESTINATION_PATH"),
     EBOOK_DESTINATION_PATH: getEnvVariable("EBOOK_DESTINATION_PATH"),
   };
