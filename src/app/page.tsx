@@ -3,6 +3,7 @@
 import { useState } from "react";
 import SearchBar from "@/components/SearchBar";
 import BookList from "@/components/BookList";
+import Library from "@/components/Library";
 import SettingsModal from "@/components/SettingsModal";
 import { useSettings } from "@/contexts/SettingsContext";
 import { Book } from "@/types";
@@ -18,6 +19,7 @@ import {
 } from "@aws-amplify/ui-react";
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<"search" | "library">("search");
   const [books, setBooks] = useState<Book[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
@@ -273,6 +275,52 @@ export default function Home() {
         </div>
       </header>
 
+      {/* Tab Bar */}
+      <div style={{
+        display: "flex",
+        background: "#1e293b",
+        borderBottom: "1px solid #334155",
+      }}>
+        <button
+          onClick={() => setActiveTab("search")}
+          style={{
+            flex: 1,
+            padding: "12px 16px",
+            background: "transparent",
+            border: "none",
+            borderBottom: activeTab === "search" ? "2px solid #3b82f6" : "2px solid transparent",
+            color: activeTab === "search" ? "#f1f5f9" : "#64748b",
+            fontSize: "14px",
+            fontWeight: "600",
+            cursor: "pointer",
+          }}
+        >
+          Search
+        </button>
+        <button
+          onClick={() => setActiveTab("library")}
+          style={{
+            flex: 1,
+            padding: "12px 16px",
+            background: "transparent",
+            border: "none",
+            borderBottom: activeTab === "library" ? "2px solid #3b82f6" : "2px solid transparent",
+            color: activeTab === "library" ? "#f1f5f9" : "#64748b",
+            fontSize: "14px",
+            fontWeight: "600",
+            cursor: "pointer",
+          }}
+        >
+          Library
+        </button>
+      </div>
+
+      {activeTab === "library" ? (
+        <div style={{ padding: "16px", maxWidth: "100%", margin: "0 auto" }}>
+          <Library />
+        </div>
+      ) : (
+      <>
       {/* Search Section */}
       <div style={{
         padding: "16px",
@@ -520,6 +568,8 @@ export default function Home() {
         )}
       </div>
 
+      </>
+      )}
       {/* Footer */}
       <footer style={{
         borderTop: "1px solid #334155",
