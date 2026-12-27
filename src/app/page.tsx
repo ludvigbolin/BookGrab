@@ -27,7 +27,6 @@ export default function Home() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [currentQuery, setCurrentQuery] = useState("");
   const [sortType, setSortType] = useState("seeds");
-  const [filterType, setFilterType] = useState<"all" | "ebook" | "audiobook">("all");
   const [totalResults, setTotalResults] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(20);
@@ -142,16 +141,11 @@ export default function Home() {
     }
   };
 
-  // Filter books by type
-  const filteredBooks = filterType === "all"
-    ? books
-    : books.filter(book => book.category === filterType);
-
   // Calculate pagination
-  const totalPages = Math.ceil(filteredBooks.length / itemsPerPage);
+  const totalPages = Math.ceil(books.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const currentBooks = filteredBooks.slice(startIndex, endIndex);
+  const currentBooks = books.slice(startIndex, endIndex);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -167,11 +161,6 @@ export default function Home() {
       console.log("Re-running search with sort:", newSort, "for query:", currentQuery);
       handleSearch(currentQuery, newSort);
     }
-  };
-
-  const handleFilterChange = (newFilter: "all" | "ebook" | "audiobook") => {
-    setFilterType(newFilter);
-    setCurrentPage(1);
   };
 
   return (
@@ -350,57 +339,6 @@ export default function Home() {
               <option value="name">Name</option>
               <option value="times_completed">Most Snatched</option>
             </select>
-
-            <div style={{ display: "flex", gap: "8px" }}>
-              <button
-                onClick={() => handleFilterChange("all")}
-                style={{
-                  flex: 1,
-                  padding: "10px 16px",
-                  background: filterType === "all" ? "#3b82f6" : "#0f172a",
-                  border: "1px solid #334155",
-                  borderRadius: "8px",
-                  color: "#e2e8f0",
-                  fontSize: "13px",
-                  fontWeight: "600",
-                  cursor: "pointer"
-                }}
-              >
-                All
-              </button>
-              <button
-                onClick={() => handleFilterChange("ebook")}
-                style={{
-                  flex: 1,
-                  padding: "10px 16px",
-                  background: filterType === "ebook" ? "#3b82f6" : "#0f172a",
-                  border: "1px solid #334155",
-                  borderRadius: "8px",
-                  color: "#e2e8f0",
-                  fontSize: "13px",
-                  fontWeight: "600",
-                  cursor: "pointer"
-                }}
-              >
-                Ebooks
-              </button>
-              <button
-                onClick={() => handleFilterChange("audiobook")}
-                style={{
-                  flex: 1,
-                  padding: "10px 16px",
-                  background: filterType === "audiobook" ? "#3b82f6" : "#0f172a",
-                  border: "1px solid #334155",
-                  borderRadius: "8px",
-                  color: "#e2e8f0",
-                  fontSize: "13px",
-                  fontWeight: "600",
-                  cursor: "pointer"
-                }}
-              >
-                Audiobooks
-              </button>
-            </div>
           </div>
         )}
       </div>
@@ -426,7 +364,7 @@ export default function Home() {
                   color="#94a3b8"
                   fontWeight="medium"
                 >
-                  Showing {startIndex + 1}-{Math.min(endIndex, filteredBooks.length)} of {filteredBooks.length} results
+                  Showing {startIndex + 1}-{Math.min(endIndex, books.length)} of {books.length} results
                 </Text>
                 {totalPages > 1 && (
                   <Text fontSize="small" color="#64748b" style={{ marginTop: "4px" }}>
@@ -562,7 +500,7 @@ export default function Home() {
               Discover Your Next Read
             </Heading>
             <Text style={{ color: "#94a3b8", fontSize: "14px", lineHeight: "1.6" }}>
-              Search through thousands of books and audiobooks from MyAnonyMouse. Find your favorite titles and download them instantly.
+              Search through thousands of ebooks from MyAnonyMouse. Find your favorite titles and download them instantly.
             </Text>
           </div>
         )}

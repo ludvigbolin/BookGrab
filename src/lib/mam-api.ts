@@ -27,12 +27,12 @@ export async function searchBooks(
         srchIn: {
           title: "true",
           author: "true",
-          narrator: "true",
           series: "true",
           tags: "true",
         },
         searchType: "all",
         searchIn: "torrents",
+        main_cat: ["14"], // 14 = E-Books
         cat: ["0"],
         sortType: sortType,
         startNumber: startNumber.toString(),
@@ -89,12 +89,6 @@ export async function searchBooks(
     }
 
     const books: Book[] = jsonData.data.map((item: any) => {
-
-      // Determine if it's an audiobook or ebook based on main_cat
-      // 13 = AudioBooks, 14 = E-Books
-      const category =
-        item.main_cat === 13 || item.main_cat === "13" ? "audiobook" : "ebook";
-
       // Parse author info from JSON string
       let author = "Unknown Author";
       try {
@@ -104,28 +98,6 @@ export async function searchBooks(
         }
       } catch (e) {
         console.error("Error parsing author info:", e);
-      }
-
-      // Parse narrator info for audiobooks
-      let narrator = undefined;
-      try {
-        if (item.narrator_info && category === "audiobook") {
-          const narratorInfo = JSON.parse(item.narrator_info);
-          narrator = Object.values(narratorInfo).join(", ");
-        }
-      } catch (e) {
-        console.error("Error parsing narrator info:", e);
-      }
-
-      let length = undefined;
-      if (category === "audiobook" && item.description) {
-        // Try to extract length from description
-        const lengthMatch = item.description?.match(
-          /(\d+h\d+m|\d+:\d+:\d+|\d+ hrs?( \d+ mins?)?)/i,
-        );
-        if (lengthMatch) {
-          length = lengthMatch[1].trim();
-        }
       }
 
       // Extract format from filetypes or tags
@@ -139,11 +111,9 @@ export async function searchBooks(
         id: item.id.toString(),
         title: item.title || "Unknown Title",
         author,
-        narrator,
         format,
-        length,
         torrentLink: `https://www.myanonamouse.net/tor/download.php/${item.dl}`,
-        category,
+        category: "ebook",
         size: item.size || null,
         seeders: item.seeders || 0,
         leechers: item.leechers || 0,
@@ -184,22 +154,8 @@ function extractAuthor(description: string): string {
   return authorMatch ? authorMatch[1].trim() : "Unknown Author";
 }
 
-function extractFormat(description: string, category: string): string {
-  if (category === "audiobook") {
-    const formatMatch = description.match(/Format:\s*([^<]+)/i);
-    return formatMatch ? formatMatch[1].trim() : "Unknown Format";
-  } else {
-    const formatMatch = description.match(/Format:\s*([^<]+)/i);
-    return formatMatch ? formatMatch[1].trim() : "Unknown Format";
-  }
-}
-
 function extractFormatFromTags(tags: string): string {
   const commonFormats = [
-    "mp3",
-    "m4a",
-    "m4b",
-    "flac",
     "epub",
     "mobi",
     "azw3",

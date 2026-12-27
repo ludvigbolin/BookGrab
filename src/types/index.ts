@@ -2,11 +2,9 @@ export interface Book {
   id: string;
   title: string;
   author: string;
-  narrator?: string; // Optional for audiobooks
   format: string;
-  length?: string; // Optional for audiobooks
   torrentLink: string;
-  category: "audiobook" | "ebook";
+  category: "ebook";
   size?: string; // Size of the torrent
   seeders?: number; // Number of seeders
   leechers?: number; // Number of leechers

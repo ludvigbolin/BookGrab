@@ -14,17 +14,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!category || !["audiobook", "ebook"].includes(category)) {
+    if (category !== "ebook") {
       return NextResponse.json(
-        { error: "Valid category (audiobook or ebook) is required" },
+        { error: "Only ebook downloads are supported" },
         { status: 400 },
       );
     }
 
-    const result = await addTorrent(
-      torrentUrl,
-      category as "audiobook" | "ebook",
-    );
+    const result = await addTorrent(torrentUrl, category);
 
     if (!result.success) {
       console.error({ result });
