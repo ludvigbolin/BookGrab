@@ -82,6 +82,17 @@ export default function BookCard({ book }: { book: Book }) {
         }}>
           {book.format.toUpperCase()}
         </span>
+        <span style={{
+          padding: "4px 10px",
+          borderRadius: "6px",
+          fontSize: "12px",
+          fontWeight: "600",
+          background: book.vip ? "#78350f" : "transparent",
+          color: book.vip ? "#fcd34d" : "#94a3b8",
+          border: `1px solid ${book.vip ? "#f59e0b" : "#475569"}`
+        }}>
+          {book.vip ? "★ VIP" : "Not VIP"}
+        </span>
         {book.size && (
           <span style={{
             marginLeft: "auto",

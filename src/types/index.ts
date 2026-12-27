@@ -13,6 +13,7 @@ export interface Book {
   added?: string; // Date added
   tags?: string; // Tags associated with the book
   completed?: number; // Number of times completed/snatched
+  vip: boolean; // Whether MAM marks the torrent as VIP
 }
 
 export interface SearchResponse {

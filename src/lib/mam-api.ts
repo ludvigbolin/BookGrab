@@ -150,6 +150,8 @@ export async function searchBooks(
         added: item.added || null,
         tags: item.tags || null,
         completed: item.times_completed || 0,
+        // MAM sends 0/1, but other flags in this API vary between number and string
+        vip: Number(item.vip) === 1,
       };
     });
 
