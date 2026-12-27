@@ -48,14 +48,13 @@ async function ensureSession(
 
 export async function addTorrent(
   torrentUrl: string,
-  category: "audiobook" | "ebook",
+  category: "ebook",
 ): Promise<TorrentClientResponse> {
   try {
     const {
       QBITTORRENT_URL,
       QBITTORRENT_USERNAME,
       QBITTORRENT_PASSWORD,
-      AUDIOBOOK_DESTINATION_PATH,
       EBOOK_DESTINATION_PATH,
     } = getServerEnvVariables();
 
@@ -65,10 +64,7 @@ export async function addTorrent(
       QBITTORRENT_PASSWORD,
     );
 
-    const savepath =
-      category === "audiobook"
-        ? AUDIOBOOK_DESTINATION_PATH
-        : EBOOK_DESTINATION_PATH;
+    const savepath = EBOOK_DESTINATION_PATH;
 
     const form = new FormData();
     form.append("urls", torrentUrl);

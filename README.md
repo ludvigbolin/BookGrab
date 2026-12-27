@@ -2,7 +2,7 @@
 
 > **Disclaimer:** BookGrab is a personal project I built for myself. Support is limited to MyAnonyMouse (MAM) and Transmission.
 
-BookGrab is a simple, streamlined web application that allows you to search for books on MyAnonyMouse using their RSS API and send downloads directly to your Transmission client. It provides a clean, straightforward interface for finding and downloading both ebooks and audiobooks.
+BookGrab is a simple, streamlined web application that allows you to search for books on MyAnonyMouse using their RSS API and send downloads directly to your Transmission client. It provides a clean, straightforward interface for finding and downloading ebooks.
 
 ![](public/bookgrab.png)
 
@@ -19,9 +19,9 @@ BookGrab focuses on doing one thing well: making it easy to search MAM and downl
 ## Features
 
 - Simple search interface for MyAnonyMouse's extensive book collection
-- Display search results with book details (title, author, format, length for audiobooks)
+- Display search results with book details (title, author, format)
 - Download books directly to your Transmission client with a single click
-- Separate download paths for audiobooks and ebooks (I send my audiobooks to the directory scanned by AudioBookshelf and the ebooks I send to the directory scanned by Calibre-Web)
+- Configurable ebook download path (I send mine to the directory scanned by Calibre-Web)
 - Light and dark mode support
 - Minimal setup and configuration
 
@@ -50,7 +50,6 @@ services:
     environment:
       - MAM_TOKEN=your_mam_token_here
       - TRANSMISSION_URL=http://your-transmission-server:9091/transmission/rpc
-      - AUDIOBOOK_DESTINATION_PATH=/path/to/audiobooks
       - EBOOK_DESTINATION_PATH=/path/to/ebooks
     restart: unless-stopped
 ```
@@ -74,7 +73,6 @@ docker run -d \
   -p 3000:3000 \
   -e MAM_TOKEN=your_mam_token_here \
   -e TRANSMISSION_URL=http://your-transmission-server:9091/transmission/rpc \
-  -e AUDIOBOOK_DESTINATION_PATH=/path/to/audiobooks \
   -e EBOOK_DESTINATION_PATH=/path/to/ebooks \
   mrorbitman/bookgrab:latest
 ```
@@ -96,7 +94,6 @@ npm install
 ```
 MAM_TOKEN=your_mam_token_here
 TRANSMISSION_URL=http://your-transmission-server:9091/transmission/rpc
-AUDIOBOOK_DESTINATION_PATH=/path/to/audiobooks
 EBOOK_DESTINATION_PATH=/path/to/ebooks
 ```
 
@@ -130,4 +127,4 @@ npm start
 - Only works with MyAnonyMouse as the content source
 - Requires a Transmission client for downloads
 - No library management features - just search and download
-- No automatic organization of downloaded content beyond basic path separation
+- No automatic organization of downloaded content

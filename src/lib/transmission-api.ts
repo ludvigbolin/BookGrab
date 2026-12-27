@@ -3,20 +3,15 @@ import { TransmissionResponse } from "../types";
 
 export async function addTorrent(
   torrentUrl: string,
-  category: "audiobook" | "ebook",
+  category: "ebook",
 ): Promise<TransmissionResponse> {
   try {
     const {
       TRANSMISSION_URL,
-      AUDIOBOOK_DESTINATION_PATH,
       EBOOK_DESTINATION_PATH,
     } = getServerEnvVariables();
 
-    // Determine the download path based on category
-    const downloadDir =
-      category === "audiobook"
-        ? AUDIOBOOK_DESTINATION_PATH
-        : EBOOK_DESTINATION_PATH;
+    const downloadDir = EBOOK_DESTINATION_PATH;
 
     // Prepare the request payload for Transmission RPC
     const payload = {

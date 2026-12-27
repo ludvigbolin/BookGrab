@@ -67,10 +67,10 @@ export default function BookCard({ book }: { book: Book }) {
           borderRadius: "6px",
           fontSize: "12px",
           fontWeight: "600",
-          background: book.category === "audiobook" ? "#1e3a8a" : "#065f46",
-          color: book.category === "audiobook" ? "#93c5fd" : "#6ee7b7"
+          background: "#065f46",
+          color: "#6ee7b7"
         }}>
-          {book.category === "audiobook" ? "Audiobook" : "Ebook"}
+          Ebook
         </span>
         <span style={{
           padding: "4px 10px",
@@ -112,24 +112,12 @@ export default function BookCard({ book }: { book: Book }) {
         </a>
       </h3>
 
-      {/* Author & Narrator */}
+      {/* Author */}
       <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
         <p style={{ fontSize: "14px", color: "#94a3b8", margin: 0 }}>
           by <span style={{ color: "#cbd5e1" }}>{book.author}</span>
         </p>
-        {book.narrator && book.category === "audiobook" && (
-          <p style={{ fontSize: "13px", color: "#64748b", margin: 0 }}>
-            Narrated by {book.narrator}
-          </p>
-        )}
       </div>
-
-      {/* Length if available */}
-      {book.length && (
-        <p style={{ fontSize: "13px", color: "#64748b", margin: 0 }}>
-          Duration: {book.length}
-        </p>
-      )}
 
       {/* Stats - Clear labels */}
       <div style={{
